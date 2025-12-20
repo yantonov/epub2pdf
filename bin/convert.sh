@@ -1,13 +1,11 @@
 #!/usr/bin/env bash
 set -e
 
-# Check arguments
-if [[ $# -ne 1 ]]; then
-    echo "Usage: $0 <directory>"
-    exit 1
-fi
+# Default input directory
+DEFAULT_DIR="$HOME/Downloads"
 
-INPUT_DIR="$1"
+# Use provided directory or default
+INPUT_DIR="${1:-$DEFAULT_DIR}"
 OUTPUT_DIR="$INPUT_DIR/output"
 
 # Validate directory
@@ -31,7 +29,9 @@ echo
 
 shopt -s nullglob
 
+FOUND=0
 for epub in "$INPUT_DIR"/*.epub; do
+    FOUND=1
     filename="$(basename "$epub" .epub)"
     output_pdf="$OUTPUT_DIR/$filename.pdf"
 
@@ -39,5 +39,9 @@ for epub in "$INPUT_DIR"/*.epub; do
     ebook-convert "$epub" "$output_pdf"
 done
 
-echo
-echo "✔ Conversion complete"
+if [[ $FOUND -eq 0 ]]; then
+    echo "No EPUB files found in $INPUT_DIR"
+else
+    echo
+    echo "✔ Conversion complete"
+fi
