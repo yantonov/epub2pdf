@@ -1,33 +1,42 @@
-.PHONY: help help-all check install convert
+.PHONY: help help-all check install convert rename
 
 .DEFAULT_GOAL := help
 
 help:
 	@echo "Usage: make [target]"
 	@echo ""
-	@echo "  check   - run available validation commands"
+	@echo "  check   - validate shell and Python syntax"
 	@echo "  install - install Calibre and ebook-convert"
 	@echo "  convert - convert EPUB files to PDF"
+	@echo "  rename  - rename PDFs and EPUBs in DIR"
 	@echo ""
 	@echo "Run 'make help-all' for the full list, including internal targets."
 
 help-all:
 	@echo "Public targets:"
-	@echo "  check   - run available validation commands"
+	@echo "  check   - validate shell and Python syntax"
 	@echo "  install - install Calibre and ebook-convert"
 	@echo "  convert - convert EPUB files to PDF"
+	@echo "  rename  - rename PDFs and EPUBs in DIR"
 	@echo ""
 	@echo "Internal targets (typically called via check):"
 	@echo "  (none)"
 
+check:
+	@for script in bin/*.sh bin/service/*.sh; do [ -f "$$script" ] || continue; sh -n "$$script" || exit 1; done
+	@python3 -c 'import ast; ast.parse(open("lib/rename.py", encoding="utf-8").read())'
+	@echo "ALL CHECKS PASSED"
+
 install:
-	@./bin/install-calibre.sh
+	@./bin/service/install.sh
 
 convert:
-	@./bin/convert.sh "$(INPUT_DIR)" "$(OUTPUT_DIR)"
+	@./bin/service/convert.sh "$(INPUT_DIR)" "$(OUTPUT_DIR)"
+	@./bin/service/rename.sh "$(OUTPUT_DIR)"
+
+rename:
+	@./bin/service/rename.sh "$(RENAME_DIR)"
 
 INPUT_DIR ?= $(HOME)/Downloads
 OUTPUT_DIR ?= $(INPUT_DIR)/output
-
-check:
-	@echo "ALL CHECKS PASSED"
+RENAME_DIR ?= $(OUTPUT_DIR)
