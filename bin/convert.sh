@@ -6,7 +6,7 @@ DEFAULT_DIR="$HOME/Downloads"
 
 # Use provided directory or default
 INPUT_DIR="${1:-$DEFAULT_DIR}"
-OUTPUT_DIR="$INPUT_DIR/output"
+OUTPUT_DIR="${2:-$INPUT_DIR/output}"
 
 # Validate directory
 if [[ ! -d "$INPUT_DIR" ]]; then
