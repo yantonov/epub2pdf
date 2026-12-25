@@ -1,22 +1,22 @@
-.PHONY: help help-all check install convert rename
+.PHONY: check convert help help-all install rename
 
 .DEFAULT_GOAL := help
 
 help:
 	@echo "Usage: make [target]"
 	@echo ""
-	@echo "  check   - validate shell and Python syntax"
-	@echo "  install - install Calibre and ebook-convert"
+	@echo "  check   - Full verification"
 	@echo "  convert - convert EPUB files to PDF"
+	@echo "  install - install Calibre and ebook-convert"
 	@echo "  rename  - rename PDFs and EPUBs in DIR"
 	@echo ""
 	@echo "Run 'make help-all' for the full list, including internal targets."
 
 help-all:
 	@echo "Public targets:"
-	@echo "  check   - validate shell and Python syntax"
-	@echo "  install - install Calibre and ebook-convert"
+	@echo "  check   - Full verification"
 	@echo "  convert - convert EPUB files to PDF"
+	@echo "  install - install Calibre and ebook-convert"
 	@echo "  rename  - rename PDFs and EPUBs in DIR"
 	@echo ""
 	@echo "Internal targets (typically called via check):"
