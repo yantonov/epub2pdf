@@ -36,7 +36,13 @@ for epub in "$INPUT_DIR"/*.epub; do
     output_pdf="$OUTPUT_DIR/$filename.pdf"
 
     echo "→ Converting: $filename.epub"
-    ebook-convert "$epub" "$output_pdf"
+    if ebook-convert "$epub" "$output_pdf" && [[ -f "$output_pdf" ]]; then
+        rm "$epub"
+        echo "  Converted to: $output_pdf"
+        echo "  Deleted: $epub"
+    else
+        echo "  Failed to convert: $epub"
+    fi
 done
 
 if [[ $FOUND -eq 0 ]]; then
